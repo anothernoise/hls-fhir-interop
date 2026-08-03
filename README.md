@@ -42,23 +42,30 @@ The same architecture, three managed FHIR services. Pick one to deploy:
 ```
 .
 ├── docs/architecture.md      # design write-up + trade-offs
-├── ingestion/                # HL7v2 → FHIR converter (Python)
-├── smart-app/                # minimal SMART on FHIR client
-├── deploy/{aws,gcp,azure}/   # IaC per cloud (Terraform)
-└── samples/                  # sample HL7v2 messages + synthetic patients
+├── smart-app/                # ✅ runnable SMART on FHIR app (Python/FastAPI)
+├── ingestion/                # HL7v2 → FHIR converter (Python) — build-out
+├── deploy/{aws,gcp,azure}/   # IaC per cloud (Terraform) — build-out
+└── samples/                  # sample HL7v2 messages + synthetic patients — build-out
 ```
 
-> **Status:** scaffold. Architecture and lab instructions are documented; IaC and
-> converter code are stubbed for build-out. See `docs/architecture.md`.
+> **Status:** the [`smart-app/`](smart-app/) SMART on FHIR client is **runnable** — it does
+> the full OAuth2 + PKCE launch flow against the public SMART App Launcher and reads scoped
+> patient data. The ingestion converter and per-cloud IaC remain documented build-out.
+> See `docs/architecture.md`.
 
 ## Getting started
 
 ```bash
-# explore a public FHIR sandbox first (no cloud account needed)
+# 1. explore a public FHIR sandbox (no cloud account, no auth)
 curl -s 'https://hapi.fhir.org/baseR4/Patient?_count=1' | jq '.entry[0].resource.resourceType'
+
+# 2. run the SMART on FHIR app end-to-end (needs uv, or Python 3.11+ + pip)
+cd smart-app && uv run uvicorn app.main:app --port 8000
+# then open http://localhost:8000 and follow the on-page launch instructions
 ```
 
-Then follow the cloud-specific guide under `deploy/<cloud>/README.md` (to be added).
+The SMART app walkthrough lives in [`smart-app/README.md`](smart-app/README.md). The
+cloud-specific ingestion/IaC guides under `deploy/<cloud>/README.md` are still to be added.
 
 ## Synthetic data only
 

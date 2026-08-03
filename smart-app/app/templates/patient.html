@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.name }} · patient summary{% endblock %}
+{% block body %}
+<h1>Patient summary</h1>
+<table>
+  <tr><th>Name</th><td>{{ patient.name }}</td></tr>
+  <tr><th>Gender</th><td>{{ patient.gender }}</td></tr>
+  <tr><th>Birth date</th><td>{{ patient.birth_date }}</td></tr>
+  <tr><th>MRN</th><td>{{ patient.mrn }}</td></tr>
+  <tr><th>FHIR id</th><td><code>{{ patient_id }}</code></td></tr>
+</table>
+
+<h2>Vital signs ({{ observations|length }})</h2>
+{% if observations %}
+<table>
+  <tr><th>Measurement</th><th>Value</th><th>Date</th></tr>
+  {% for o in observations %}
+  <tr><td>{{ o.label }}</td><td>{{ o.value }}</td><td>{{ o.date }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No vital-sign observations returned.</p>{% endif %}
+
+<h2>Conditions ({{ conditions|length }})</h2>
+{% if conditions %}
+<table>
+  <tr><th>Condition</th><th>Clinical status</th><th>Onset</th></tr>
+  {% for c in conditions %}
+  <tr><td>{{ c.label }}</td><td>{{ c.clinical_status }}</td><td>{{ c.onset }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No conditions returned.</p>{% endif %}
+
+<h2>Access granted</h2>
+<p>Scopes actually granted by the authorization server:</p>
+<p>{% for s in granted_scope.split() %}<span class="pill">{{ s }}</span>{% endfor %}</p>
+<p class="muted">These reads used the Bearer access token held server-side — it never
+appeared in a URL or the browser.</p>
+{% endblock %}

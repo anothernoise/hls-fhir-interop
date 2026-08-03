@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}SMART on FHIR reference app{% endblock %}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+           max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.75rem; }
+    code, pre { background: rgba(127,127,127,.15); border-radius: 4px; padding: .1rem .3rem;
+                font-size: .9em; }
+    pre { padding: .75rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+    th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid rgba(127,127,127,.3); }
+    .muted { opacity: .7; font-size: .9em; }
+    .pill { display: inline-block; background: rgba(70,130,180,.18); border-radius: 999px;
+            padding: .1rem .6rem; margin: .1rem; font-size: .8em; }
+    a.button { display: inline-block; padding: .5rem .9rem; border: 1px solid steelblue;
+               border-radius: 6px; text-decoration: none; margin-top: .5rem; }
+  </style>
+</head>
+<body>
+  {% block body %}{% endblock %}
+  <hr />
+  <p class="muted">hls-fhir-interop · SMART on FHIR reference app ·
+    <a href="/">home</a> · <a href="/logout">logout</a> · synthetic data only</p>
+</body>
+</html>

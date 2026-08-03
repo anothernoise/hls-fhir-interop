@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}SMART on FHIR reference app{% endblock %}
+{% block body %}
+<h1>SMART on FHIR — reference app</h1>
+<p>A minimal <strong>server-side</strong> SMART on FHIR client. It performs the OAuth2
+authorization-code + PKCE flow, keeps tokens on the server, and reads a patient's
+demographics, vital signs, and conditions over FHIR R4.</p>
+
+<h2>Try it — standalone (patient-facing) launch</h2>
+<p>Launch directly against the configured FHIR server and pick a synthetic patient:</p>
+<p><a class="button" href="/standalone">Start standalone launch →</a></p>
+
+<h2>Try it — EHR launch</h2>
+<p>Simulate a clinician opening the app from inside an EHR using the public
+<a href="https://launch.smarthealthit.org" target="_blank" rel="noopener">SMART App Launcher</a>:</p>
+<ol>
+  <li>Open the SMART App Launcher.</li>
+  <li>Set <em>App's Launch URL</em> to <code>{{ redirect_uri.rsplit('/', 1)[0] }}/launch</code>.</li>
+  <li>Pick a patient and click <em>Launch</em>.</li>
+</ol>
+
+<h2>This app's configuration</h2>
+<table>
+  <tr><th>Redirect URI (register this exactly)</th><td><code>{{ redirect_uri }}</code></td></tr>
+  <tr><th>Client type</th><td>{% if settings.client_secret %}confidential (client secret set){% else %}public (PKCE only){% endif %}</td></tr>
+  <tr><th>Requested scopes</th><td><code>{{ settings.base_scopes }}</code> + <code>launch</code>/<code>launch/patient</code></td></tr>
+  <tr><th>Trusted iss allow-list</th><td>{% for i in settings.trusted_iss %}<span class="pill">{{ i }}</span>{% endfor %}</td></tr>
+</table>
+<p class="muted">Tokens are exchanged server-to-server and held in a server-side session;
+the browser only ever holds a signed session id.</p>
+{% endblock %}
